@@ -1,0 +1,34 @@
+{
+    "Customers": {
+        "Ana": {
+            "Orders": 4,
+            "Revenue": 3740
+        },
+        "Lucas": {
+            "Orders": 2,
+            "Revenue": 250
+        },
+        "Marina": {
+            "Orders": 2,
+            "Revenue": 3560
+        },
+        "Pedro": {
+            "Orders": 2,
+            "Revenue": 95
+        }
+    },
+    "Categories": {
+        "Electronics": {
+            "Quantity": 6,
+            "Revenue": 7300
+        },
+        "Food": {
+            "Quantity": 6,
+            "Revenue": 120
+        },
+        "Office": {
+            "Quantity": 15,
+            "Revenue": 225
+        }
+    }
+}

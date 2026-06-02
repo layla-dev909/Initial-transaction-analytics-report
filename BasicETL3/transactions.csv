@@ -1,0 +1,11 @@
+transaction_id,customer,product,category,quantity,price
+1,Ana,Laptop,Electronics,1,3500
+2,Lucas,Mouse,Electronics,2,50
+3,Ana,Keyboard,Electronics,1,150
+4,Marina,Coffee,Food,3,20
+5,Pedro,Notebook,Office,5,15
+6,Ana,Coffee,Food,2,20
+7,Lucas,Notebook,Office,10,15
+8,Marina,Laptop,Electronics,1,3500
+9,Pedro,Coffee,Food,1,20
+10,Ana,Mouse,Electronics,1,50
