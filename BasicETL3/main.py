@@ -1,15 +1,21 @@
 import json
 
+def findChampion(data, metric):
+    return max(
+        data,
+        key=lambda item: data[item][metric]
+    )
+
 with open("transactions.csv", 'r') as file:
     next(file)
 
     customersDict = {}
-    catagoriesDict = {}
+    categoriesDict = {}
+    productsDict = {}
     for line in file:
         line = line.strip()
         line = line.split(',')
 
-        transaction_id = line[0]
         customer = line[1]
         product = line[2]
         category = line[3]
@@ -19,25 +25,48 @@ with open("transactions.csv", 'r') as file:
         revenue = quantity*price
 
         if customer not in customersDict:
-            customersDict[customer] = {}
-            customersDict[customer]["Orders"] = 0
-            customersDict[customer]["Revenue"] = 0
+            customersDict[customer] = {
+                "Orders": 0,
+                "Revenue": 0
+            }
         customersDict[customer]["Orders"] += 1
         customersDict[customer]["Revenue"] += revenue
 
-        if category not in catagoriesDict:
-            catagoriesDict[category] = {}
-            catagoriesDict[category]["Quantity"] = 0
-            catagoriesDict[category]["Revenue"] = 0
-        catagoriesDict[category]["Quantity"] += quantity
-        catagoriesDict[category]["Revenue"] += revenue
+        if category not in categoriesDict:
+            categoriesDict[category] = {
+                "Quantity": 0,
+                "Revenue": 0
+            }
+        categoriesDict[category]["Quantity"] += quantity
+        categoriesDict[category]["Revenue"] += revenue
+
+        if product not in productsDict:
+            productsDict[product] = {
+                "Quantity": 0,
+                "Revenue": 0
+            }
+        productsDict[product]["Quantity"] += quantity
+        productsDict[product]["Revenue"] += revenue
 
     print(customersDict)
 
 finalDict = {
     "Customers": customersDict,
-    "Categories": catagoriesDict
+    "Categories": categoriesDict,
+    "Products": productsDict,
+    "Reports": {
+        "Champions": {}
+    }
 }
 
-with open("transations.json", 'w') as jsonFile:
+championCustomer = findChampion(customersDict, "Revenue")
+finalDict["Reports"]["Champions"]["Customer"] = {championCustomer: customersDict[championCustomer]}
+
+championCategory = findChampion(categoriesDict, "Revenue")
+finalDict["Reports"]["Champions"]["Category"] = {championCategory: categoriesDict[championCategory]}
+
+championProduct = findChampion(productsDict, "Quantity")
+finalDict["Reports"]["Champions"]["Product"] = {championProduct: productsDict[championProduct]}
+
+with open("transactions.json", 'w') as jsonFile:
     json.dump(finalDict, jsonFile, indent=4)
